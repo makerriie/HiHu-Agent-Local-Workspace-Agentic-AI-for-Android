@@ -157,6 +157,117 @@ menguji koneksi.
 
 ---
 
+## Penggunaan (untuk pengguna)
+
+### 1. Memasang aplikasi
+
+1. Unduh `dist/HiHu-Agent-1.0.0-release.apk` (atau file yang Anda terima dari pembuatnya).
+2. Verifikasi dulu, jangan langsung pasang:
+
+   ```bash
+   sha256sum HiHu-Agent-1.0.0-release.apk
+   apksigner verify --print-certs HiHu-Agent-1.0.0-release.apk
+   ```
+
+   SHA-256 harus sama dengan yang tertulis di bagian "Rilis siap pakai", dan sertifikat harus
+   `CN=HiHu Agent`. Kalau berbeda, file itu sudah diubah orang lain: jangan dipasang.
+3. Buka file APK, izinkan "Instal dari sumber tidak dikenal" untuk aplikasi pengelola berkas yang
+   Anda pakai, lalu pasang.
+4. Bila sebelumnya sudah ada versi debug, hapus dulu aplikasi lamanya. Android menolak memasang APK
+   yang sertifikatnya berbeda di atas aplikasi yang sudah terpasang.
+
+### 2. Izin yang diminta
+
+| Izin | Kapan diminta | Kalau ditolak |
+|---|---|---|
+| Kamera | Saat menekan tombol kamera di drawer `+` | Foto langsung tidak bisa, lampiran lain tetap jalan |
+| Mikrofon | Saat menekan tombol voice-to-text | Ketik manual tetap bisa |
+| Semua file (Android 11+) | Saat membuka Pengaturan lalu menekan tombol izin penyimpanan | Alat lokal tidak bisa baca/tulis `/sdcard`, chat tetap jalan |
+
+Izin "Semua file" dibutuhkan karena agen lokal memang membaca dan menulis berkas di penyimpanan
+Anda. Aplikasi tidak mengirim berkas ke mana pun kecuali ke endpoint AI yang Anda isi sendiri.
+
+### 3. Menyiapkan layanan lokal (sekali saja)
+
+Aplikasi ini klien. Otaknya berupa layanan di Termux pada perangkat yang sama:
+
+```bash
+pkg install python
+export BRIDGE_KEY=$(python3 -c 'import secrets;print(secrets.token_hex(16))')
+echo "simpan token ini: $BRIDGE_KEY"
+
+python3 termux/shell_bridge.py     # jembatan perintah, 127.0.0.1:8643
+bash termux/start-hihu-services.sh # 9Router 20128 + bridge 8643 sekaligus
+```
+
+Agar tetap hidup saat layar mati, jalankan `termux-wake-lock` dan kecualikan Termux dari optimasi
+baterai. Kalau Anda memakai server lain (VPS/homeserver), layanan lokal ini boleh dilewati.
+
+### 4. Mengisi Pengaturan Koneksi
+
+Buka drawer lalu **Settings**. Isi berurutan:
+
+1. **URL 9Router (OpenAI compatible)** — default `http://127.0.0.1:20128/v1`.
+2. **Gunakan Endpoint AI Agent Terpisah** — biarkan nonaktif kalau memakai 9Router. Aktifkan bila
+   ingin mengarahkan chat ke server agent lain (mis. `http://192.168.1.10:8642/v1`); kolom
+   **URL AI Agent (chat/completions)** baru bisa diketik setelah sakelar ini aktif. Saat nonaktif,
+   kolom itu terkunci dan otomatis mengikuti URL 9Router.
+3. **API Key** — wajib. Tombol **Test Koneksi** dan **Simpan** menolak jalan kalau kolom ini kosong.
+4. **Token CLI 9Router** (16 karakter hex dari dashboard 9Router, menu CLI Tools) atau
+   **Password dashboard** sebagai alternatif login. Dipakai untuk panel quota.
+5. **Bearer token shell bridge** — tempel token `BRIDGE_KEY` dari langkah 3. Ini yang membuat alat
+   lokal (baca/tulis berkas, jalankan perintah) bisa dipakai.
+6. **Test Koneksi** — lihat panel diagnostik: `AI Agent: OK` dan `9Router: OK` berarti siap.
+7. **Simpan**.
+
+Tombol **Default** mengembalikan URL ke nilai awal tanpa menghapus token yang sudah diisi.
+
+### 5. Mulai mengobrol
+
+- Ketik di kolom bawah lalu kirim. Jawaban muncul bertahap (streaming); tombol berhenti tersedia
+  selama agen bekerja.
+- **+** di kiri kolom input membuka drawer lampiran: **Galeri**, **Dokumen**, **Kamera**. Gambar
+  ikut dikirim ke model; dokumen teks dibaca isinya dulu.
+- Tombol **mikrofon** memakai pengenalan suara bawaan Android; hasilnya masuk ke kolom input dan
+  masih bisa diedit sebelum dikirim.
+- **Quick prompt** di layar kosong mengisi contoh pertanyaan (kode, kuota, pemakaian).
+- Rumus matematika dirender rapi oleh KaTeX; teks bercetak tebal dari markdown tampil sebagai tebal
+  biasa, tanpa tanda bintang mentah.
+
+### 6. Drawer, sesi, dan monitor
+
+- **CHAT BARU** menyimpan sesi berjalan lalu memulai percakapan kosong.
+- **SESI TERBARU** berisi sampai 25 percakapan terakhir, lengkap dengan nama combo dan tombol hapus
+  kecil. Ketuk untuk membuka kembali.
+- **ACTIVE PROCESS MONITOR** di atas tombol Stop menampilkan status `STILL` (menganggur) atau
+  `ACTIVE` (bekerja), langkah yang sedang dijalankan, turn ke berapa, dan endpoint yang dipakai.
+- **Stop / Abort** menghentikan agen yang sedang bekerja.
+- **9Router Token & Quota Monitor** membuka panel dari bawah: total token, biaya, request harian,
+  lima model teratas, dan status pool akun.
+
+### 7. Data yang disimpan di perangkat
+
+- Sesi dan pesan: basis data aplikasi di penyimpanan internal, ditambah `files/hihu_sessions.json`.
+- Cermin riwayat: `/sdcard/Download/HiHuAgent/chat_history.json` (25 sesi terbaru) bila izin
+  penyimpanan diberikan, supaya riwayat tetap bisa dibaca walau aplikasi dihapus.
+- Pengaturan (URL, API key, token, tema) di DataStore aplikasi.
+- Backup Android dimatikan, jadi data tidak ikut ADB backup atau cloud backup.
+
+### 8. Pemecahan masalah
+
+| Gejala | Penyebab umum | Tindakan |
+|---|---|---|
+| `AI Agent: Gagal` | Layanan belum jalan atau URL/port salah | Cek `curl http://127.0.0.1:20128/api/health`, pastikan port di URL sama |
+| Bridge 401 / alat lokal gagal | Bearer token tidak cocok | Samakan token di Pengaturan dengan `BRIDGE_KEY` yang dipakai bridge |
+| Tombol Simpan tidak bereaksi | API Key kosong | Isi API Key, pesan "API Key wajib diisi" muncul di bawah kolom |
+| Panel quota kosong | Token CLI/password 9Router belum diisi | Isi salah satu, lalu Test Koneksi |
+| Alat lokal tidak bisa tulis `/sdcard` | Izin "Semua file" belum diberikan | Buka Pengaturan, tekan tombol izin penyimpanan |
+| Streaming berhenti saat layar mati | Termux dibunuh sistem | `termux-wake-lock`, kecualikan dari optimasi baterai |
+| Rumus tampil sebagai teks mentah | Aset KaTeX tidak ada (hanya pada build sendiri) | Pastikan `app/src/main/assets/katex/` ikut terpaket |
+| Riwayat hilang setelah install ulang | Data internal terhapus saat uninstall | Ambil dari `/sdcard/Download/HiHuAgent/chat_history.json` |
+
+---
+
 ## Keamanan
 
 Ringkas (detil di `docs/SECURITY.md`):
