@@ -305,5 +305,5 @@ MIT — see `LICENSE`.
 
 ## Support me
 
-Instagram : https://instagram.com/mashrvee
-Scoiabuzz : https://sociabuzz.com/makerriie
+Instagram : [@mashrvee](https://instagram.com/mashrvee)
+Scoiabuzz : [@makerriie](https://sociabuzz.com/makerriie)
