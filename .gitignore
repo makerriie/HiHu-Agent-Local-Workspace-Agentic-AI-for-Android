@@ -1,0 +1,27 @@
+# Build Gradle
+.gradle/
+build/
+app/build/
+.kotlin/
+
+# Berkas lokal mesin
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Rahasia: keystore, kredensial, token
+*.jks
+*.keystore
+keystore.properties
+*.pepk
+
+# Keluaran APK (kecuali rilis yang memang dibagikan)
+*.apk
+*.ap_
+*.aab
+!dist/*.apk
+
+# Log
+*.log
+.hihu-logs/

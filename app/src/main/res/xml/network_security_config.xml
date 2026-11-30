@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Izin cleartext HTTP untuk endpoint lokal (9Router + Hermes Agent).
+  Android memblokir HTTP polos secara default sejak API 28, dan sebagian
+  perangkat membinding server lokal ke IPv6 saja sehingga "127.0.0.1"
+  ditolak sementara "localhost" berhasil. Keduanya diizinkan di sini.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">::1</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">10.0.3.2</domain>
+    </domain-config>
+</network-security-config>

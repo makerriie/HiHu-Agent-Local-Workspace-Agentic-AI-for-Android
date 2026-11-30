@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HiHu Agent</string>
+    <string name="brand_gateway">Termux Local Gateway</string>
+    <string name="brand_subtitle">Local Agentic Workspace • 9Router Powered</string>
+    <string name="empty_state_hint">Mulai percakapan baru lewat combo lokal di perangkat ini.</string>
+    <string name="session_banner_gateway">• Local Gateway 8642</string>
+
+    <!-- Top bar -->
+    <string name="top_bar_menu">Buka menu sesi</string>
+    <string name="top_bar_combo_empty">pilih combo</string>
+    <string name="top_bar_combo_loading">memuat combo...</string>
+    <string name="top_bar_refresh_combos">Refresh daftar combo</string>
+    <string name="top_bar_settings">Pengaturan</string>
+    <string name="top_bar_combo_list_title">Pilih Combo / Model</string>
+    <string name="top_bar_theme_toggle">Ganti tema gelap / terang</string>
+    <string name="combo_pool_footer">Pool 9Router</string>
+    <string name="combo_usage_link">Lihat Usage</string>
+
+    <!-- Status koneksi -->
+    <string name="status_connected">Connected</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_checking">Memeriksa</string>
+    <string name="status_no_network">Tanpa jaringan</string>
+
+    <!-- Navigation drawer -->
+    <string name="drawer_close">Tutup menu</string>
+    <string name="drawer_action_new_chat">Chat Baru</string>
+    <string name="drawer_sessions_title">Sesi Terbaru</string>
+    <string name="drawer_sessions_empty">Belum ada riwayat sesi</string>
+    <string name="drawer_session_delete">Hapus sesi</string>
+    <string name="drawer_action_settings">Pengaturan HiHu Agent</string>
+    <string name="drawer_usage_monitor">9Router Usage Monitor</string>
+    <string name="drawer_usage_port">20128</string>
+
+    <!-- Panel monitor proses (selalu tampil) -->
+    <string name="drawer_process_title">Active Process Monitor</string>
+    <string name="drawer_process_badge_still">STILL</string>
+    <string name="drawer_process_badge_active">ACTIVE</string>
+    <string name="drawer_process_idle">Idle • Siap menerima tugas</string>
+    <string name="drawer_process_busy">Processing • Menjalankan prompt...</string>
+    <string name="drawer_process_gateway">gateway %1$s</string>
+    <string name="drawer_process_sub_busy">combo %1$s • turn %2$d/%3$d</string>
+    <string name="drawer_process_sub_runs">%1$s • %2$d tugas latar</string>
+    <string name="drawer_activity_stop">Stop / Abort</string>
+    <string name="drawer_activity_runs">%1$d tugas latar aktif</string>
+
+    <!-- Status agen -->
+    <string name="agent_status_idle">Idle</string>
+    <string name="agent_status_thinking">Berpikir...</string>
+    <string name="agent_status_running_tool">Menjalankan tool...</string>
+    <string name="agent_status_streaming">Menulis jawaban...</string>
+    <string name="agent_status_done">Selesai</string>
+    <string name="agent_status_error">Terjadi kesalahan</string>
+    <string name="agent_status_aborted">Dihentikan</string>
+
+    <!-- Prompt bar -->
+    <string name="prompt_hint">Tanya HiHu Agent atau kirim file...</string>
+    <string name="prompt_pick_gallery">Lampirkan gambar</string>
+    <string name="prompt_pick_document">Lampirkan berkas</string>
+    <string name="prompt_send">Kirim</string>
+    <string name="prompt_stop">Hentikan</string>
+    <string name="prompt_remove_attachment">Hapus lampiran</string>
+    <string name="quick_prompt_quota">Cek kuota 9Router</string>
+    <string name="quick_prompt_quota_full">Cek status rotasi akun dan kuota token 9Router hari ini</string>
+    <string name="quick_prompt_code">Analisis kode Kotlin</string>
+    <string name="quick_prompt_code_full">Analisis struktur LocalApiClient.kt untuk parsing token usage</string>
+    <string name="quick_prompt_usage">Monitor Usage</string>
+
+    <!-- Pesan -->
+    <string name="processing_label">Processing</string>
+    <string name="msg_combo_unknown">combo tidak tercatat</string>
+    <string name="msg_token_footer">in %1$s • out %2$s (%3$s tok)</string>
+    <string name="msg_token_footer_est">~in %1$s • out %2$s (%3$s tok, estimasi)</string>
+    <string name="msg_tool_badge">Menggunakan tool (%1$d)</string>
+    <string name="msg_tool_badge_named">%1$s</string>
+    <string name="msg_code_copy">Copy</string>
+    <string name="msg_code_share">Share</string>
+    <string name="msg_code_language_unknown">text</string>
+    <string name="msg_code_copied">Kode disalin ke clipboard</string>
+    <string name="msg_share_chooser">Bagikan kode</string>
+    <string name="msg_copy_message">Salin jawaban</string>
+    <string name="msg_streaming_indicator">▍</string>
+    <string name="msg_attachment_image">Gambar</string>
+    <string name="msg_attachment_file">File</string>
+
+    <!-- Pengaturan -->
+    <string name="settings_back">Kembali</string>
+    <string name="settings_title">Pengaturan Koneksi</string>
+    <string name="settings_hermes_url">URL AI Agent (chat/completions)</string>
+    <string name="settings_router_url">URL 9Router (OpenAI compatible)</string>
+    <string name="settings_agent_url_toggle">Gunakan Endpoint AI Agent Terpisah</string>
+    <string name="settings_agent_url_toggle_desc">Nonaktif: URL AI Agent otomatis mengikuti URL 9Router.</string>
+    <string name="settings_api_key">API Key</string>
+    <string name="settings_api_key_required">API Key wajib diisi sebelum menyimpan atau menguji koneksi</string>
+    <string name="settings_toggle_key">Tampilkan atau sembunyikan API key</string>
+    <string name="settings_combo_label">Combo aktif</string>
+    <string name="settings_router_auth_label">Akses dashboard 9Router (untuk statistik asli)</string>
+    <string name="settings_router_token">Token CLI 9Router</string>
+    <string name="settings_router_token_hint">16 karakter hex, dari dashboard 9Router, menu CLI Tools</string>
+    <string name="settings_router_password">Password dashboard 9Router</string>
+    <string name="settings_router_password_hint">Dipakai login otomatis bila token CLI dikosongkan</string>
+    <string name="settings_test">Test Koneksi</string>
+    <string name="settings_testing">Menguji...</string>
+    <string name="settings_save">Simpan</string>
+    <string name="settings_cancel">Batal</string>
+    <string name="settings_reset_defaults">Default</string>
+    <string name="settings_saved">Pengaturan disimpan</string>
+    <string name="settings_reset_done">Default dipulihkan</string>
+    <string name="settings_theme_label">Tampilan Tema Aplikasi</string>
+    <string name="settings_theme_dark">Dark Theme</string>
+    <string name="settings_theme_light">Light Theme</string>
+    <string name="settings_diag_idle">%1$s: belum diuji</string>
+    <string name="settings_diag_ok">%1$s: OK</string>
+    <string name="settings_diag_fail">%1$s: Gagal</string>
+    <string name="settings_diag_hint">ketuk Test Koneksi</string>
+    <string name="test_hermes">AI Agent</string>
+    <string name="test_router">9Router</string>
+
+    <!-- Bottom sheet usage -->
+    <string name="usage_title">9Router Token &amp; Quota Monitor</string>
+    <string name="usage_endpoint">Endpoint: %1$s</string>
+    <string name="usage_close">Tutup panel usage</string>
+    <string name="usage_router_connected">Connected</string>
+    <string name="usage_router_local">Statistik lokal</string>
+    <string name="usage_router_loading">Memeriksa...</string>
+    <string name="usage_requests_cost">%1$d request • %2$s</string>
+    <string name="usage_auth_hint">Statistik harian &amp; pool butuh akses 9Router</string>
+    <string name="usage_open_settings">Atur</string>
+    <string name="usage_model_distribution">Distribusi Per Model</string>
+    <string name="usage_model_meta">%1$s • %2$d request</string>
+    <string name="usage_local_estimate">estimasi lokal</string>
+    <string name="usage_account_meta">%1$s • %2$d request</string>
+    <string name="usage_status_active">Active</string>
+    <string name="usage_status_off">Nonaktif</string>
+    <string name="usage_status_error">HTTP %1$s • cooldown %2$d</string>
+    <string name="usage_status_cooling">Cooldown</string>
+    <string name="usage_session_card">Sesi Aktif Ini</string>
+    <string name="usage_daily_card">Total Hari Ini</string>
+    <string name="usage_token_value">%1$s tok</string>
+    <string name="usage_session_io">in %1$s • out %2$s</string>
+    <string name="usage_daily_requests">%1$d request sukses</string>
+    <string name="usage_distribution">Distribusi Per Combo</string>
+    <string name="usage_no_data">Belum ada pemakaian token tercatat hari ini</string>
+    <string name="usage_share_label">%1$s (%2$s)</string>
+    <string name="usage_pool_title">Status Pool Akun</string>
+    <string name="usage_pool_unavailable">Endpoint statistik 9Router tidak tersedia — memakai pencatatan lokal</string>
+    <string name="usage_pool_count">%1$d/%2$d aktif</string>
+    <string name="usage_refresh">Refresh Data</string>
+    <string name="usage_reset">Reset Statistik Lokal</string>
+    <string name="usage_refreshed">Data usage diperbarui</string>
+    <string name="usage_reset_done">Statistik lokal direset ke 0</string>
+
+    <!-- Kesalahan & info -->
+    <string name="error_message_empty">Tulis pesan atau lampirkan file terlebih dahulu</string>
+    <string name="error_stream_failed">Stream gagal: %1$s</string>
+    <string name="error_combo_empty">Daftar combo kosong, isi manual dari Settings</string>
+    <string name="error_combo_load_failed">Gagal memuat combo: %1$s</string>
+    <string name="attachment_read_failed">Gagal membaca %1$s</string>
+    <string name="attachment_too_large">%1$s dilewati (melebihi %2$s)</string>
+    <string name="attachment_limit_reached">Maksimal %1$d lampiran per pesan</string>
+<string name="prompt_hint_listening">Bicara sekarang...</string>
+    <string name="prompt_pick_camera">Ambil foto</string>
+    <string name="prompt_mic">Rekam suara</string>
+    <string name="prompt_listening">Mendengarkan...</string>
+    <string name="prompt_listen_cancel">Batalkan</string>
+    <string name="prompt_listen_done">Selesai</string>
+    <string name="prompt_listen_empty">Tidak ada suara terdeteksi</string>
+    <string name="prompt_listen_error">Perekaman gagal (kode %1$d)</string>
+    <string name="prompt_mic_permission">Izin mikrofon diperlukan untuk merekam suara</string>
+    <string name="prompt_camera_error">Kamera tidak dapat dibuka</string>
+    <string name="settings_username">Username</string>
+    <string name="welcome_line_one">Welcome to</string>
+    <string name="welcome_line_three">How can I assist you?</string>
+    <string name="welcome_shortcut_quota">Cek kuota 9Router</string>
+    <string name="welcome_shortcut_code">Code</string>
+    <string name="welcome_shortcut_learn">Learn</string>
+    <string name="welcome_shortcut_project">Project</string>
+    <string name="welcome_shortcut_learn_prompt">Jelaskan konsep ini secara bertahap dengan contoh sederhana</string>
+    <string name="welcome_shortcut_project_prompt">Bantu saya menyusun rencana proyek: langkah kerja, struktur file, dan cara verifikasinya</string>
+    <string name="settings_bridge_key">Kunci Shell Bridge</string>
+    <string name="settings_bridge_key_hint">Bearer token shell_bridge.py di port 8643</string>
+    <string name="settings_local_files">Akses File Lokal</string>
+    <string name="settings_local_files_desc">Dibutuhkan agar alat lokal bisa membaca dan menulis berkas di penyimpanan HP.</string>
+    <string name="settings_local_files_granted">Akses file lokal: aktif</string>
+    <string name="settings_local_files_button">Izinkan Akses File Lokal</string>
+    <string name="prompt_add_attachment">Tambah lampiran</string>
+    <string name="attach_sheet_title">Lampiran</string>
+    <string name="attach_take_photo">Take Photo</string>
+    <string name="attach_take_photo_desc">Kamera langsung</string>
+    <string name="attach_insert_image">Insert Image</string>
+    <string name="attach_insert_image_desc">Pilih dari galeri</string>
+    <string name="attach_insert_file">Insert File</string>
+    <string name="attach_insert_file_desc">Dokumen atau berkas kode</string>
+    <string name="msg_local_tools_prefix">Akses lokal: </string>
+    <string name="agent_status_local_tool">Menjalankan alat: %1$s...</string>
+</resources>
