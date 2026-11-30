@@ -10,6 +10,22 @@ cross-platform. Semua UI Compose, semua ikon vektor.
 
 ---
 
+## Unduh dan pasang (versi cepat)
+
+APK siap pakai: `dist/HiHu-Agent-1.0.0-release.apk` (2,9 MB, sudah diminifikasi dan ditandatangani
+keystore 4096-bit, **tanpa token bridge tertanam**). Pengguna cukup memasang APK ini, tidak perlu
+build sendiri.
+
+1. Unduh APK lalu buka dari pengelola berkas; izinkan "Instal dari sumber tidak dikenal" bila diminta.
+2. Buka aplikasi, isi **Pengaturan Koneksi** (URL 9Router, API Key, dan Bearer token shell bridge).
+3. Agar alat lokal hidup (baca/tulis berkas, perintah Termux), jalankan `termux/start-hihu-services.sh`
+   lebih dulu supaya bridge port 8643 dan 9Router port 20128 menyala.
+
+Langkah rinci ada di bagian [Penggunaan (untuk pengguna)](#penggunaan-untuk-pengguna); SHA-256 dan
+sidik sertifikat ada di [Rilis siap pakai](#rilis-siap-pakai).
+
+---
+
 ## Fitur
 
 **Percakapan**
@@ -314,18 +330,26 @@ memasang APK dengan sertifikat berbeda di atas aplikasi yang sudah ada.
 
 ## Push ke GitHub
 
-Repositori ini sudah di-`git init` dan punya satu commit. Tinggal tambahkan remote lalu push:
+Repositori ini sudah di-`git init` dan seluruh riwayat bersih (objek tak terpakai sudah dibuang).
+Tinggal tambahkan remote lalu push:
 
 ```bash
 cd /storage/emulated/0/Download/Project/HiHu-Agent
 git remote add origin https://github.com/<user>/<repo>.git
 git branch -M main
 git push -u origin main
+git push origin v1.0.0
 ```
 
 Berkas yang tidak boleh masuk sudah diblokir `.gitignore`: `build/`, `.gradle/`, `.kotlin/`,
 `local.properties`, `*.jks`, `*.keystore`, `keystore.properties`. Sebelum push, biasakan cek
 `git status --short` dan pastikan tidak ada kredensial yang ikut tampil.
+
+Jangan menaruh token di URL remote (`https://<token>@github.com/...`): alamat itu tersimpan apa adanya
+di `.git/config`. Masukkan Personal Access Token saat Git meminta, atau pakai SSH.
+
+Opsional: unggah `dist/HiHu-Agent-1.0.0-release.apk` ke GitHub Releases (tag `v1.0.0` sudah disiapkan)
+supaya repo tetap ringan dan pengguna punya satu tautan unduhan yang stabil.
 
 ---
 
